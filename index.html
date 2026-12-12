@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="8살 아이를 위한 교원 솔루토이 한자 마법섬 AI 보이스 튜터 & 마법 카드 수집 프로그램" />
+  <meta name="theme-color" content="#684df0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>도란도란 한자 마법섬 · 솔루토이 한자 튜터</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="counter-group">
+          <div class="counter-pill counter-stars"><span>⭐</span><span id="top-stars">165</span></div>
+          <div class="counter-pill counter-cards"><span>🎴</span><span id="top-cards">10장</span></div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-sound" type="button" class="round-icon-btn" onclick="toggleSound()" title="소리 켜기/끄기">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-parent-gate" type="button" class="parent-pill-btn" onclick="openParentLounge('report')">
+            <span>🔒</span><span>엄마·아빠</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-stage"></main>
+
+    <nav class="kid-bottom-nav" aria-label="어린이 메뉴">
+      <div class="kid-bottom-inner">
+        <button type="button" data-tab="map" class="kid-nav-btn jelly-btn jelly-purple" onclick="switchKidTab('map')">
+          <span class="nav-ico">🗺️</span><span>모험 지도</span>
+        </button>
+        <button type="button" data-tab="cards" class="kid-nav-btn jelly-btn jelly-white" onclick="switchKidTab('cards')">
+          <span class="nav-ico">🎴</span><span>마법 카드</span>
+        </button>
+        <button type="button" data-tab="room" class="kid-nav-btn jelly-btn jelly-white" onclick="switchKidTab('room')">
+          <span class="nav-ico">🦉</span><span>솔이 쌤 방</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
